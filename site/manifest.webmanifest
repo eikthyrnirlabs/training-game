@@ -1,0 +1,19 @@
+{
+  "name": "Pisteklar · træningsspil",
+  "short_name": "Pisteklar",
+  "description": "Seks ugers træningsspil med daglige quests, XP og lokale fremskridt.",
+  "lang": "da",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f9f7",
+  "theme_color": "#123c3a",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
