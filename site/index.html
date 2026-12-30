@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c3a">
+  <meta name="description" content="Pisteklar er et seks ugers træningsspil med daglige quests, XP og lokale fremskridt.">
+  <title>Pisteklar · Dit træningsspil før skiferien</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Spring til indhold</a>
+  <header class="app-header" id="top">
+    <div class="header-inner">
+      <div class="topbar">
+        <a class="brand" href="./" aria-label="Pisteklar forside">
+          <span class="brand-mark" aria-hidden="true">⛷️</span>
+          <span>Pisteklar</span>
+        </a>
+        <div class="header-actions">
+          <button class="header-button" id="open-achievements" type="button" aria-label="Åbn bedrifter">
+            <span aria-hidden="true">🏆</span>
+            <span class="header-button-label">Bedrifter</span>
+          </button>
+          <button class="header-button header-button-compact" id="open-reset" type="button" aria-label="Nulstil fremskridt">
+            <span aria-hidden="true">↺</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero">
+        <svg class="mountain-scene" viewBox="0 0 720 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path d="M0 224 152 72l70 74L358 20l192 204z" fill="#1d5150"/>
+          <path d="m152 72 70 74-44-20-24 18-22-16zM358 20l192 204h-99l-52-75-38 30-31-22z" fill="#f4faf7" opacity=".92"/>
+          <path d="M0 224 152 72l70 74L358 20l192 204" fill="none" stroke="#8fc7b8" stroke-width="3"/>
+          <path d="M420 224 570 96l150 128v36H420z" fill="#2d6560"/>
+          <path d="m570 96 150 128h-82l-45-50-28 20z" fill="#dceee8"/>
+          <path d="M40 238c160-38 292-30 420 4 105 28 188 22 260 2v16H0z" fill="#0d302f"/>
+          <circle cx="610" cy="48" r="24" fill="#d8f26e" opacity=".9"/>
+        </svg>
+        <div class="hero-content">
+          <p class="eyebrow">6 uger · 42 dage · 1 mål</p>
+          <h1>Klar til pisten?</h1>
+          <p class="hero-copy">Træn ben, balance og kondition én quest ad gangen. Restitution giver også XP.</p>
+          <div class="hero-meta">
+            <span id="current-week-label">Finder aktuel uge…</span>
+            <span id="trip-countdown"></span>
+          </div>
+        </div>
+      </div>
+      <section class="rank-card" aria-label="Din rang og fremdrift">
+        <div class="rank-row">
+          <div>
+            <span class="rank-kicker">Din rang</span>
+            <strong class="rank-name"><span id="rank-icon" aria-hidden="true">🏔️</span> <span id="rank-name">Basecamp-nybegynder</span></strong>
+          </div>
+          <div class="xp-total"><strong id="xp-value">0</strong><span>XP</span></div>
+        </div>
+        <div class="progress-track" id="rank-progress-track" role="progressbar" aria-label="Fremdrift til næste rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="rank-progress"></span>
+        </div>
+        <div class="rank-caption">
+          <span id="rank-caption">Gennemfør din første quest</span>
+          <span id="day-total">0/42 dage</span>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+    <section class="safety-card" aria-labelledby="knee-advice-title">
+      <span class="safety-icon" aria-hidden="true">!</span>
+      <div>
+        <h2 id="knee-advice-title">Knærådet</h2>
+        <p>Larmer knæet er fint. Ondt, hævelse eller gener dagen efter betyder nedgear. Tjek med fysioterapeut eller læge før afrejse.</p>
+      </div>
+    </section>
+
+    <section class="section" id="weeks" aria-labelledby="weeks-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">Bjergbestigningen</p>
+          <h2 id="weeks-title">Din vej op</h2>
+        </div>
+        <span class="section-meta">6 niveauer</span>
+      </div>
+      <div class="week-list" id="week-list" aria-label="Vælg træningsuge"></div>
+    </section>
+
+    <section class="section quest-section" id="quests" aria-labelledby="quests-title">
+      <div id="week-summary"></div>
+      <h2 class="sr-only" id="quests-title">Dagens quests</h2>
+      <div class="day-list" id="day-list" role="tablist" aria-label="Vælg ugedag"></div>
+      <div id="day-panel" role="tabpanel" tabindex="0"></div>
+    </section>
+
+    <section class="how-to" aria-labelledby="how-to-title">
+      <p class="eyebrow eyebrow-dark">Spillets regler</p>
+      <h2 id="how-to-title">Sådan scorer du</h2>
+      <div class="how-to-grid">
+        <div><span aria-hidden="true">✓</span><strong>Flueben</strong><p>Gennemfør dagens quests, og saml XP for hver øvelse.</p></div>
+        <div><span aria-hidden="true">↑</span><strong>Stig i rang</strong><p>Din XP løfter dig fra basecamp helt til pisten.</p></div>
+        <div><span aria-hidden="true">☾</span><strong>Husk restitution</strong><p>Også hviledage giver XP. Du behøver ikke træne hver dag.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Fremskridt gemmes kun i denne browser på denne enhed. Ingen konto eller server er nødvendig.</p>
+    <p>Program: 21. december 2026–31. januar 2027 · Afrejse: 1. februar 2027</p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Hovednavigation">
+    <button type="button" data-action="today"><span aria-hidden="true">◎</span><span>I dag</span></button>
+    <button type="button" data-action="weeks"><span aria-hidden="true">▲</span><span>Uger</span></button>
+    <button type="button" data-action="achievements"><span aria-hidden="true">🏆</span><span>Bedrifter</span></button>
+  </nav>
+
+  <dialog class="sheet" id="exercise-dialog" aria-labelledby="exercise-dialog-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" type="button" data-close-dialog="exercise-dialog" aria-label="Luk øvelsesdetaljer">×</button>
+    <div id="exercise-content"></div>
+  </dialog>
+
+  <dialog class="sheet" id="achievements-dialog" aria-labelledby="achievements-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" type="button" data-close-dialog="achievements-dialog" aria-label="Luk bedrifter">×</button>
+    <div class="sheet-heading">
+      <p class="eyebrow eyebrow-dark">Din samling</p>
+      <h2 id="achievements-title">Bedrifter</h2>
+      <p id="achievements-summary"></p>
+    </div>
+    <div class="achievement-list" id="achievement-list"></div>
+  </dialog>
+
+  <dialog class="sheet confirm-sheet" id="reset-dialog" aria-labelledby="reset-title">
+    <div class="sheet-heading">
+      <span class="confirm-icon" aria-hidden="true">↺</span>
+      <h2 id="reset-title">Nulstil hele spillet?</h2>
+      <p>Dine flueben, XP og bedrifter på denne enhed slettes. Det kan ikke fortrydes.</p>
+    </div>
+    <div class="confirm-actions">
+      <button class="button button-secondary" type="button" data-close-dialog="reset-dialog">Behold fremskridt</button>
+      <button class="button button-danger" id="confirm-reset" type="button">Ja, nulstil</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">Pisteklar kræver JavaScript for at vise quests og gemme dine fremskridt.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

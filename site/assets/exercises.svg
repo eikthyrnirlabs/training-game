@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="scene-background">
+      <rect width="320" height="180" rx="24" fill="#e8f4f1"/>
+      <circle cx="272" cy="34" r="18" fill="#d8f26e"/>
+      <path d="M0 145 70 70l45 48 55-70 150 97v35H0z" fill="#c9e5dc"/>
+      <path d="m70 70 45 48-28-12-18 12-16-12zM170 48l150 97h-72l-42-42-24 18z" fill="#f5f9f7" opacity=".9"/>
+      <path d="M20 154h280" fill="none" stroke="#8fc7b8" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <symbol id="strength" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M76 142V70h28v72M64 142h112M92 92h86v18H92zM204 70v72M192 142h30" fill="none" stroke="#2d6560" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="139" cy="48" r="13" fill="#f49a62"/>
+    <path d="m137 64-12 30 28 16m-40-28 28-2 26 14m-42 2-20 28m52-28 32 24" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M224 112h38m-8-8 8 8-8 8" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="224" y="66" width="34" height="28" rx="6" fill="#123c3a"/>
+    <path d="M232 76h18M232 84h18" stroke="#d8f26e" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="split-squat" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M230 82h48v12h-48zM238 94v50M270 94v50" fill="none" stroke="#2d6560" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="142" cy="40" r="13" fill="#f49a62"/>
+    <path d="m140 56-8 42 34 12m-42-38-28 22m36 4-38 34m70-22 34 22m-72-12-26 2m92 10h28" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M112 62h34v28h-34z" fill="#123c3a"/>
+    <path d="M119 62c0-12 20-12 20 0" fill="none" stroke="#123c3a" stroke-width="4"/>
+    <path d="M92 42v34m-7-8 7 8 7-8" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="step-up" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M172 154v-38h48v-34h48v72z" fill="#8fc7b8" stroke="#2d6560" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="126" cy="38" r="13" fill="#f49a62"/>
+    <path d="m124 54-4 44 30 16m-34-44-26 20m34 4-26 40m56-24 34-22m-60 22-26 2m86-20h26" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M82 128V74m-8 10 8-10 8 10" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="hip-thrust" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M238 70h42v84h-42zM230 70h58" fill="none" stroke="#2d6560" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="90" cy="116" r="12" fill="#f49a62"/>
+    <path d="m102 120 42-26 42 12m-84 14-28 20m70-34-18 34m60-22 38 24m-80-12 42-34" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M138 82h34v24h-34z" fill="#123c3a"/>
+    <path d="M145 82c0-12 20-12 20 0" fill="none" stroke="#123c3a" stroke-width="4"/>
+    <path d="M188 62V34m-8 10 8-10 8 10" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="balance" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <circle cx="160" cy="36" r="13" fill="#f49a62"/>
+    <path d="m160 52-2 48m2-34-52 12m52-12 52 12m-54 22-20 38m20-38 28 38m-28-20h-22m50 0h24" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M82 62c-14 22-12 48 4 68m-12-8 12 8 8-12M238 62c14 22 12 48-4 68m12-8-12 8-8-12" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="160" cy="154" rx="58" ry="7" fill="#8fc7b8" opacity=".55"/>
+  </symbol>
+  <symbol id="cardio" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M42 142c46-62 78 10 122-42s74 12 118-48" fill="none" stroke="#2d6560" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 14"/>
+    <path d="M160 112S92 82 92 48c0-34 44-36 68-8 24-28 68-26 68 8 0 34-68 64-68 64z" fill="#f49a62" transform="translate(0 18) scale(.75) translate(53 20)"/>
+    <path d="M112 92h28l10-22 16 44 12-22h32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m264 40 18 12-18 12" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="wall-sit" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M242 28v126" stroke="#2d6560" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="198" cy="48" r="13" fill="#f49a62"/>
+    <path d="m196 64-4 42h48m-52-28-34 14m38 14-28 34m28-34 26 34m-54 0h-24m76 0h26" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M154 44v38m-8-10 8 10 8-10" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M184 106h58" stroke="#f49a62" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="rdl" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <circle cx="112" cy="48" r="13" fill="#f49a62"/>
+    <path d="m122 58 38 34-28 26m-38-48-34 26m72-14 58-20m-86 34-10 42m10-42 34 42m-34-22h-24m58 2h26" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M72 92v34" stroke="#173532" stroke-width="5" stroke-linecap="round"/>
+    <path d="M58 126h28l6 22H52z" fill="#123c3a"/>
+    <path d="M62 126c0-14 20-14 20 0" fill="none" stroke="#123c3a" stroke-width="4"/>
+    <path d="M202 62h40m-8-8 8 8-8 8" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="nordic" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M32 132h76M44 132v22M96 132v22" stroke="#2d6560" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="202" cy="54" r="13" fill="#f49a62"/>
+    <path d="m190 64-44 34 34 22m-22-44-48 40m70-18-38 22m38-22 42 22m-80-22-34 2m76 20-34 2" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 142h70" stroke="#f49a62" stroke-width="6" stroke-linecap="round"/>
+    <path d="M232 42c22 18 30 42 22 70m-10-10 10 10 10-10" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="bridge" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <circle cx="70" cy="126" r="12" fill="#f49a62"/>
+    <path d="m84 130 44-38 42 20m-86 18-26 12m68-50-22 50m64-30 54 28m-96-8 38-44m-38 44 54 8" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M42 154h236" stroke="#2d6560" stroke-width="5" stroke-linecap="round"/>
+    <path d="M162 70V42m-8 10 8-10 8 10" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="swing" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <circle cx="132" cy="42" r="13" fill="#f49a62"/>
+    <path d="m138 56 34 36-26 28m-34-52-38 24m72-12 44 22m-70-10-22 40m22-40 32 40m-32-20h-24m56 0h26" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M76 94 54 122" stroke="#173532" stroke-width="5" stroke-linecap="round"/>
+    <path d="M38 122h32l6 24H32z" fill="#123c3a"/>
+    <path d="M42 122c0-14 24-14 24 0" fill="none" stroke="#123c3a" stroke-width="4"/>
+    <path d="M44 102c-22-38 10-70 48-68m-10-10 10 10-12 8" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="jump" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M190 154v-54h82v54z" fill="#8fc7b8" stroke="#2d6560" stroke-width="5"/>
+    <circle cx="126" cy="42" r="13" fill="#f49a62"/>
+    <path d="m128 58-8 38 28 16m-36-40-30 18m38 4-34 26m62-10 40-28m-74 38-20 16m50-44 28 16m-48-16h-22m70-12h24" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M72 132V66m-9 12 9-12 9 12M156 40V14m-8 10 8-10 8 10" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M112 62c0-32 96-32 96 0v82h-96z" fill="#2d6560" stroke="#123c3a" stroke-width="5"/>
+    <path d="M132 62V44c0-24 56-24 56 0v18M112 92h96v52h-96z" fill="none" stroke="#123c3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M132 110h56M132 126h34" stroke="#c9e5dc" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="224" cy="112" r="38" fill="#d8f26e" stroke="#123c3a" stroke-width="5"/>
+    <path d="m206 112 12 12 24-28" fill="none" stroke="#123c3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="rest" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M196 34c-38 8-52 58-24 88 20 22 58 20 78 2-52 8-80-56-54-90z" fill="#f49a62"/>
+    <path d="M72 138v-38h56v38M62 138h76M82 100V82h36v18" fill="none" stroke="#2d6560" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 62h34l-34 26h34M224 42h30l-30 24h30" fill="none" stroke="#123c3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M42 154h236" stroke="#8fc7b8" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "pisteklar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check site/js/data.js && node --check site/js/game.js && node --check site/js/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
