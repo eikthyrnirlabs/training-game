@@ -19,6 +19,7 @@ import {
   getDayDate,
   getDayStats,
   getNextDay,
+  getQuestPresentation,
   getRank,
   getTotalStats,
   getWeekEnd,
@@ -54,11 +55,13 @@ test('programmet har seks komplette uger og entydige quests', () => {
     for (const day of week.days) {
       assert.ok(day.quests.length > 0);
       for (const quest of day.quests) {
+        const presentation = getQuestPresentation(quest);
         questIds.push(quest.id);
         assert.ok(quest.dose.length > 0);
         assert.equal(quest.xp, exercises[quest.exerciseId].xp);
         assert.ok(quest.xp > 0);
-        assert.ok(exercises[quest.exerciseId].steps.length >= 3);
+        assert.ok(presentation.name.length > 0);
+        assert.ok(presentation.steps.length >= 3);
       }
     }
   }
@@ -69,11 +72,40 @@ test('programmet har seks komplette uger og entydige quests', () => {
   assert.ok(TOTAL_XP > 0);
 });
 
-test('alle øvelser har en lokal illustration', async () => {
+test('alle quests har en lokal illustration', async () => {
   const sprite = await readFile(new URL('../site/assets/exercises.svg', import.meta.url), 'utf8');
-  for (const exercise of Object.values(exercises)) {
-    assert.match(sprite, new RegExp(`<symbol id="${exercise.art}"`), exercise.name);
+  const quests = weeks.flatMap((week) => week.days).flatMap((day) => day.quests);
+  for (const quest of quests) {
+    const presentation = getQuestPresentation(quest);
+    assert.match(sprite, new RegExp(`<symbol id="${presentation.art}"`), presentation.name);
   }
+});
+
+test('balance følger en progressiv skater-plan med nedtrapning', () => {
+  const expectedNames = [
+    'Skater-balance · hoveddrej',
+    'Skater-balance · knæløft',
+    'Skater-balance · reach',
+    'Skater-balance · balancemåtte',
+    'Skater-balance · balancemåtte',
+    'Skater-balance · rolig kontrol'
+  ];
+  const expectedArts = ['balance', 'balance-knee', 'balance-reach', 'balance-mat', 'balance-mat', 'balance'];
+  for (const [weekIndex, week] of weeks.entries()) {
+    const balanceQuests = week.days.flatMap((day) => day.quests).filter((quest) => quest.exerciseId === 'balance');
+    assert.equal(balanceQuests.length, 2);
+    for (const quest of balanceQuests) {
+      const presentation = getQuestPresentation(quest);
+      assert.equal(presentation.name, expectedNames[weekIndex]);
+      assert.equal(presentation.art, expectedArts[weekIndex]);
+      assert.equal(presentation.steps.length, 3);
+      assert.ok(presentation.equipment.includes('væg'));
+    }
+  }
+  assert.equal(weeks[1].days[1].quests[0].dose, '3×10 knæløft pr. ben');
+  assert.equal(weeks[4].days[1].quests[0].dose, '3×45 sek. pr. ben · hoveddrej og rotation');
+  const finalBalanceQuests = weeks[5].days.flatMap((day) => day.quests).filter((quest) => quest.exerciseId === 'balance');
+  assert.ok(finalBalanceQuests.every((quest) => quest.dose.startsWith('2×20')));
 });
 
 test('aktuelt niveau og ugedag følger programdatoen', () => {
