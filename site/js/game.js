@@ -26,6 +26,17 @@ export const TOTAL_QUESTS = questIndex.size;
 export const TOTAL_DAYS = flatDays.length;
 export const TOTAL_XP = [...questIndex.values()].reduce((sum, entry) => sum + entry.quest.xp, 0);
 
+export function getQuestPresentation(quest) {
+  const exercise = exercises[quest.exerciseId];
+  return {
+    name: quest.name ?? exercise.name,
+    equipment: quest.equipment ?? exercise.equipment,
+    art: quest.art ?? exercise.art,
+    steps: quest.steps ?? exercise.steps,
+    source: quest.source ?? exercise.source
+  };
+}
+
 export function toDateOnly(date = new Date()) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');

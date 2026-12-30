@@ -7,6 +7,7 @@ Pisteklar er et mobilvenligt træningsspil bygget som en statisk webapp. Spillet
 - Automatisk valg af aktuel uge og ugedag ud fra programperioden 21. december 2026–31. januar 2027.
 - Manuel navigation mellem alle seks niveauer og syv ugedage.
 - Individuelle flueben for 103 quests med teknik, dosering og lokale SVG-illustrationer.
+- Progressive skater-balancequests med hoveddrej, knæløft, reach og balancemåtte.
 - XP, seks ranks og syv bedrifter.
 - Automatisk lagring i browserens `localStorage` under nøglen `pisteklar:progress:v1`.
 - Mobilnavigation, tastaturvenlige faner og reduceret bevægelse efter operativsystemets indstilling.

@@ -1,7 +1,6 @@
 import {
   STORAGE_KEY,
   TRIP_DATE,
-  exercises,
   weeks
 } from './data.js';
 import {
@@ -14,6 +13,7 @@ import {
   getDayDate,
   getDayStats,
   getNextDay,
+  getQuestPresentation,
   getRank,
   getTotalStats,
   getWeekEnd,
@@ -237,19 +237,19 @@ function renderDayPanel() {
       </header>
       <ul class="quest-list">
         ${day.quests.map((quest) => {
-          const exercise = exercises[quest.exerciseId];
+          const presentation = getQuestPresentation(quest);
           const done = isQuestComplete(progress, quest.id);
           return `
             <li class="quest-item${done ? ' is-done' : ''}">
               <label class="quest-toggle">
-                <input type="checkbox" data-quest-toggle="${quest.id}" aria-label="Markér ${exercise.name} som ${done ? 'ikke gennemført' : 'gennemført'}" ${done ? 'checked' : ''}>
+                <input type="checkbox" data-quest-toggle="${quest.id}" aria-label="Markér ${presentation.name} som ${done ? 'ikke gennemført' : 'gennemført'}" ${done ? 'checked' : ''}>
                 <span class="quest-copy">
-                  <strong>${exercise.name}</strong>
-                  <small>${quest.dose} · ${exercise.equipment}</small>
+                  <strong>${presentation.name}</strong>
+                  <small>${quest.dose} · ${presentation.equipment}</small>
                 </span>
                 <span class="quest-xp">+${quest.xp} XP</span>
               </label>
-              <button class="info-button" type="button" data-info-quest="${quest.id}" aria-label="Se teknik for ${exercise.name}">i</button>
+              <button class="info-button" type="button" data-info-quest="${quest.id}" aria-label="Se teknik for ${presentation.name}">i</button>
             </li>
           `;
         }).join('')}
@@ -328,32 +328,32 @@ function toggleQuestById(questId) {
   if (!wasComplete && dayIsComplete && !dayWasComplete) {
     showToast(`Dag gennemført! +${entry.day.quests.reduce((sum, quest) => sum + quest.xp, 0)} XP i dag.`);
   } else {
-    showToast(wasComplete ? 'Fluebenet er fjernet.' : `+${entry.quest.xp} XP · ${exercises[entry.quest.exerciseId].name}`);
+    showToast(wasComplete ? 'Fluebenet er fjernet.' : `+${entry.quest.xp} XP · ${getQuestPresentation(entry.quest).name}`);
   }
 }
 
 function openExercise(quest) {
-  const exercise = exercises[quest.exerciseId];
+  const presentation = getQuestPresentation(quest);
   const done = isQuestComplete(progress, quest.id);
   byId('exercise-content').innerHTML = `
-    <svg class="exercise-illustration" viewBox="0 0 320 180" role="img" aria-label="Illustration af ${exercise.name}">
-      <use href="assets/exercises.svg#${exercise.art}"></use>
+    <svg class="exercise-illustration" viewBox="0 0 320 180" role="img" aria-label="Illustration af ${presentation.name}">
+      <use href="assets/exercises.svg#${presentation.art}"></use>
     </svg>
     <div class="exercise-heading">
       <p class="eyebrow eyebrow-dark">Quest-detaljer</p>
-      <h2 id="exercise-dialog-title">${exercise.name}</h2>
+      <h2 id="exercise-dialog-title">${presentation.name}</h2>
     </div>
     <div class="exercise-meta">
       <span>${quest.dose}</span>
-      <span>${exercise.equipment}</span>
+      <span>${presentation.equipment}</span>
       <span>+${quest.xp} XP</span>
     </div>
     <ol class="technique-list">
-      ${exercise.steps.map((step) => `<li><span>${step}</span></li>`).join('')}
+      ${presentation.steps.map((step) => `<li><span>${step}</span></li>`).join('')}
     </ol>
     <div class="exercise-actions">
       <button class="button ${done ? 'button-secondary' : 'button-primary'}" type="button" data-dialog-quest="${quest.id}">${done ? 'Fjern flueben' : `Gennemfør quest · +${quest.xp} XP`}</button>
-      ${exercise.source ? `<a class="source-link" href="${exercise.source.url}" target="_blank" rel="noreferrer">${exercise.source.label} ↗</a>` : ''}
+      ${presentation.source ? `<a class="source-link" href="${presentation.source.url}" target="_blank" rel="noreferrer">${presentation.source.label} ↗</a>` : ''}
     </div>
   `;
   openDialog(byId('exercise-dialog'));

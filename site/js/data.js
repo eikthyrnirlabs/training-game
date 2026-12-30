@@ -12,6 +12,59 @@ export const weekdays = [
   { id: 'sunday', name: 'Søndag', short: 'Søn' }
 ];
 
+const balanceVariations = {
+  head: {
+    name: 'Skater-balance · hoveddrej',
+    equipment: 'Gulvplads · væg inden for rækkevidde',
+    art: 'balance',
+    steps: [
+      'Stå på ét ben nær en væg med let bøjet standben.',
+      'Drej roligt hovedet fra side til side, som når du scanner linjen på et skateboard.',
+      'Hold hoften stabil, og lad armene følge bevægelsen uden at miste kontrollen.'
+    ]
+  },
+  knee: {
+    name: 'Skater-balance · knæløft',
+    equipment: 'Gulvplads · væg inden for rækkevidde',
+    art: 'balance-knee',
+    steps: [
+      'Stå på ét ben nær en væg, og hold overkroppen rank.',
+      'Løft det frie knæ kontrolleret mod hoften uden at svinge.',
+      'Sænk foden langsomt uden at sætte af, og hold standbenet let bøjet.'
+    ]
+  },
+  reach: {
+    name: 'Skater-balance · reach',
+    equipment: 'Gulvplads · væg inden for rækkevidde',
+    art: 'balance-reach',
+    steps: [
+      'Stå på ét ben med let bøjet knæ og væggen tæt på.',
+      'Før hoften tilbage, og stræk den modsatte arm roligt fremad.',
+      'Reach skiftevis frem og til siden, og kom op uden at det frie ben rører gulvet.'
+    ]
+  },
+  mat: {
+    name: 'Skater-balance · balancemåtte',
+    equipment: 'Sammenfoldet måtte · væg inden for rækkevidde',
+    art: 'balance-mat',
+    steps: [
+      'Læg en sammenfoldet måtte skridsikkert på gulvet tæt ved en væg.',
+      'Stå på ét ben på måtten med let bøjet knæ og rolige arme.',
+      'Drej hovedet og overkroppen kontrolleret uden at lade standknæet falde indad.'
+    ]
+  },
+  taper: {
+    name: 'Skater-balance · rolig kontrol',
+    equipment: 'Gulvplads · væg inden for rækkevidde',
+    art: 'balance',
+    steps: [
+      'Stå på ét ben nær en væg med let bøjet standben.',
+      'Drej hovedet roligt, og lad armene bevæge sig som på et skateboard.',
+      'Hold bevægelsen lille og kontrolleret, og stop hvis knæet reagerer.'
+    ]
+  }
+};
+
 export const exercises = {
   legPress: {
     name: 'Benpres',
@@ -72,15 +125,11 @@ export const exercises = {
     source: { label: 'Se teknik på Iform.dk', url: 'https://iform.dk/traening/styrketraening/styrketraeningsoevelser/hip-thrust' }
   },
   balance: {
-    name: 'Balance på ét ben',
-    equipment: 'Gulvplads',
+    name: 'Skater-balance',
+    equipment: 'Gulvplads · væg inden for rækkevidde',
     art: 'balance',
     xp: 10,
-    steps: [
-      'Stå nær en væg, så du kan støtte dig ved behov.',
-      'Løft det ene ben, og hold blikket fast på et punkt.',
-      'Hold roligt, og skift ben efter den angivne tid.'
-    ]
+    steps: balanceVariations.head.steps
   },
   walk: {
     name: 'Let gåtur',
@@ -216,6 +265,11 @@ const q = (exerciseId, dose) => ({
   xp: exercises[exerciseId].xp
 });
 
+const balance = (dose, variation) => ({
+  ...q('balance', dose),
+  ...balanceVariations[variation]
+});
+
 const rest = (dose = 'Ingen planlagt træning') => q('rest', dose);
 
 const configs = [
@@ -223,66 +277,66 @@ const configs = [
     name: 'Opvarmning',
     focus: 'Find teknikken, og væn knæene roligt til arbejdet.',
     monday: [q('legPress', '4×8'), q('legExtension', '3×12'), q('splitSquat', '3×10 pr. ben'), q('stepUp', '3×10 pr. ben'), q('hipThrust', '3×12')],
-    tuesday: [q('balance', '2×30 sek. pr. ben'), q('walk', '20 min. i roligt tempo')],
+    tuesday: [balance('3×30 sek. pr. ben', 'head'), q('walk', '20 min. i roligt tempo')],
     wednesday: [q('cardio', '20–30 min.'), q('wallSit', '3×45 sek.')],
     thursday: [q('legPress', '3×12 langsomt'), q('legExtension', '3×15 let'), q('rdl', '3×10 pr. ben'), q('nordic', '3×5'), q('bridge', '3×12 pr. ben')],
     friday: [rest('Fri · evt. 2 min. rolig balance')],
-    saturday: [q('cardio', '20–30 min.'), q('balance', '2×30 sek. pr. ben'), q('wallSit', '3×45 sek.')],
+    saturday: [q('cardio', '20–30 min.'), balance('3×30 sek. pr. ben', 'head'), q('wallSit', '3×45 sek.')],
     sunday: [rest()]
   },
   {
     name: 'Basecamp',
     focus: 'Byg basisstyrke, og gør kettlebellen til en fast makker.',
     monday: [q('legPress', '4×8'), q('splitSquat', '3×10 pr. ben'), q('stepUp', '3×12 pr. ben'), q('hipThrust', '3×12')],
-    tuesday: [q('balance', '3×30 sek. pr. ben'), q('walk', '25 min.')],
+    tuesday: [balance('3×10 knæløft pr. ben', 'knee'), q('walk', '25 min.')],
     wednesday: [q('cardio', '25 min.'), q('wallSit', '3×45 sek.')],
     thursday: [q('legExtension', '3×15 let'), q('rdl', '3×10 pr. ben'), q('nordic', '3×5'), q('bridge', '3×12 pr. ben')],
     friday: [rest()],
-    saturday: [q('cardio', '30 min.'), q('balance', '3×30 sek. pr. ben'), q('wallSit', '3×45 sek.')],
+    saturday: [q('cardio', '30 min.'), balance('3×10 knæløft pr. ben', 'knee'), q('wallSit', '3×45 sek.')],
     sunday: [rest()]
   },
   {
     name: 'Furten',
     focus: 'Øge styrken, og introducér kontrollerede kettlebell swings.',
     monday: [q('splitSquat', '4×8 pr. ben'), q('stepUp', '3×12 pr. ben'), q('hipThrust', '4×10'), q('swing', '3×10')],
-    tuesday: [q('balance', '3×30 sek. pr. ben'), q('walk', '25 min.')],
+    tuesday: [balance('3×10 reach pr. ben · frem og til siden', 'reach'), q('walk', '25 min.')],
     wednesday: [q('cardio', '30 min.'), q('wallSit', '3×60 sek.')],
     thursday: [q('legPress', '3×12'), q('rdl', '4×8 pr. ben'), q('nordic', '4×5'), q('bridge', '3×12 pr. ben')],
     friday: [rest()],
-    saturday: [q('cardio', '30 min.'), q('balance', '3×45 sek. pr. ben'), q('swing', '2×10 med fokus på teknik')],
+    saturday: [q('cardio', '30 min.'), balance('3×10 reach pr. ben · frem og til siden', 'reach'), q('swing', '2×10 med fokus på teknik')],
     sunday: [rest()]
   },
   {
     name: 'Trægrænsen',
     focus: 'Byg mere udholdenhed i benene og stabilitet i balancen.',
     monday: [q('legPress', '4×10'), q('splitSquat', '4×10 pr. ben'), q('hipThrust', '4×12'), q('swing', '4×12')],
-    tuesday: [q('balance', '4×30 sek. pr. ben'), q('walk', '30 min.')],
+    tuesday: [balance('3×30 sek. pr. ben · hoveddrej og rotation', 'mat'), q('walk', '30 min.')],
     wednesday: [q('cardio', '35 min.'), q('wallSit', '4×45 sek.')],
     thursday: [q('legExtension', '3×15'), q('rdl', '4×10 pr. ben'), q('nordic', '4×6'), q('bridge', '4×12 pr. ben')],
     friday: [rest()],
-    saturday: [q('cardio', '35 min.'), q('balance', '4×30 sek. pr. ben'), q('wallSit', '4×45 sek.')],
+    saturday: [q('cardio', '35 min.'), balance('3×30 sek. pr. ben · hoveddrej og rotation', 'mat'), q('wallSit', '4×45 sek.')],
     sunday: [rest()]
   },
   {
     name: 'Toppen',
     focus: 'Kombinér styrke med intervaller og kontrollerede spring.',
     monday: [q('splitSquat', '4×10 pr. ben'), q('stepUp', '4×12 pr. ben'), q('hipThrust', '4×12'), q('swing', '4×12')],
-    tuesday: [q('balance', '4×45 sek. pr. ben'), q('walk', '30 min.')],
+    tuesday: [balance('3×45 sek. pr. ben · hoveddrej og rotation', 'mat'), q('walk', '30 min.')],
     wednesday: [q('intervals', '6×1 min. med rolig pause'), q('wallSit', '3×45 sek.')],
     thursday: [q('legPress', '3×12'), q('rdl', '4×10 pr. ben'), q('nordic', '4×6'), q('bridge', '4×12 pr. ben')],
     friday: [rest()],
-    saturday: [q('intervals', '8×1 min. med rolig pause'), q('balance', '3×45 sek. pr. ben'), q('jump', '3×8')],
+    saturday: [q('intervals', '8×1 min. med rolig pause'), balance('3×30 sek. pr. ben · hoveddrej og rotation', 'mat'), q('jump', '3×8')],
     sunday: [rest()]
   },
   {
     name: 'Pisten',
     focus: 'Trap ned, behold følelsen i benene, og gør klar til afrejse.',
     monday: [q('splitSquat', '2×8 pr. ben · let'), q('hipThrust', '2×10 · let'), q('swing', '2×10 · let')],
-    tuesday: [q('balance', '2×20 sek. pr. ben'), q('walk', '20 min.')],
+    tuesday: [balance('2×20 sek. pr. ben · rolig kontrol', 'taper'), q('walk', '20 min.')],
     wednesday: [q('intervals', '4×1 min. · let'), q('wallSit', '2×30 sek.')],
     thursday: [q('rdl', '2×8 pr. ben · let'), q('nordic', '2×4 · let'), q('bridge', '2×10 pr. ben · let')],
     friday: [q('packCheck', '15 min.'), rest('Hold resten af dagen fri')],
-    saturday: [q('cardio', '20 min. · let'), q('balance', '2×20 sek. pr. ben'), q('jump', '2×5 · kun hvis knæene er klar')],
+    saturday: [q('cardio', '20 min. · let'), balance('2×20 sek. pr. ben · rolig kontrol', 'taper'), q('jump', '2×5 · kun hvis knæene er klar')],
     sunday: [rest('Sidste hviledag før afrejse')]
   }
 ];

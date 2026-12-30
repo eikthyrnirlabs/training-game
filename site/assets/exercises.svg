@@ -46,8 +46,32 @@
     <use href="#scene-background"/>
     <circle cx="160" cy="36" r="13" fill="#f49a62"/>
     <path d="m160 52-2 48m2-34-52 12m52-12 52 12m-54 22-20 38m20-38 28 38m-28-20h-22m50 0h24" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M82 62c-14 22-12 48 4 68m-12-8 12 8 8-12M238 62c14 22 12 48-4 68m12-8-12 8-8-12" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M82 62c-14 22-12 48 4 68m-12-8 12 8 8-12M238 62c14 22 12 48-4 68m12-8-12 8-8-12M140 18c12-10 28-10 40 0m-6-6 6 6-8 4" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <ellipse cx="160" cy="154" rx="58" ry="7" fill="#8fc7b8" opacity=".55"/>
+  </symbol>
+  <symbol id="balance-knee" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M252 30v124" stroke="#2d6560" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="146" cy="36" r="13" fill="#f49a62"/>
+    <path d="m148 52-4 48m4-34-42 16m42-16 40 14m-44 20-22 38m22-38 38-10-12 32m-60 18h-24m70-22 24 2" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M212 124V78m-9 12 9-12 9 12" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="126" cy="154" rx="42" ry="7" fill="#8fc7b8" opacity=".55"/>
+  </symbol>
+  <symbol id="balance-reach" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M272 34v120" stroke="#2d6560" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="116" cy="48" r="13" fill="#f49a62"/>
+    <path d="m128 58 38 34-26 28m-40-50-46 22m84-10 54-24m-80 48-12 40m12-40 38 40m-64 0h-26m64 0h26m38-40 34 20" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 62 28 74m12-16-12 16 18 4M202 48l24-18m-2 14 2-14-14 2" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="balance-mat" viewBox="0 0 320 180">
+    <use href="#scene-background"/>
+    <path d="M262 28v126" stroke="#2d6560" stroke-width="7" stroke-linecap="round"/>
+    <rect x="102" y="140" width="116" height="16" rx="8" fill="#f49a62" stroke="#123c3a" stroke-width="4"/>
+    <path d="M118 148h84" stroke="#fff0e6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="160" cy="34" r="13" fill="#f49a62"/>
+    <path d="m160 50-2 48m2-34-48 14m48-14 48 14m-50 20-20 28m20-28 34-12-10 30m-44 14h-24m58-2 24 2" fill="none" stroke="#173532" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M132 22c-18 12-24 32-16 52m-10-8 10 8 8-10M188 22c18 12 24 32 16 52m10-8-10 8-8-10" fill="none" stroke="#f49a62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="cardio" viewBox="0 0 320 180">
     <use href="#scene-background"/>
